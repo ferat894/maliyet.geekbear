@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ev Yapım Maliyet Hesaplayıcı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">₺</div>
+    <div>
+      <h1>Ev Yapım Maliyet Hesaplayıcı</h1>
+      <p class="sub">Açık kaynak · 2026 Çevre &amp; Şehircilik Bakanlığı birim fiyatları temelli</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="search">
+      <input id="search" type="search" placeholder="Kalem ara… (örn. beton, kapı, seramik)" autocomplete="off">
+    </div>
+    <div class="fxbox">
+      <label for="fx">USD/TL</label>
+      <input id="fx" type="number" min="1" step="0.01" value="35">
+    </div>
+    <div class="curtoggle" id="curtoggle">
+      <button data-cur="TRY" class="active">₺ TL</button>
+      <button data-cur="USD">$ USD</button>
+    </div>
+  </div>
+</header>
+
+<div class="notice" id="notice">
+  <span><strong>Demo:</strong> <span id="cnt-resmi"></span> kalem resmi 2026 birim fiyatı, <span id="cnt-tahmini"></span> kalem <em>geçici tahmini</em> fiyat içerir. USD/TL kuru ve tahmini fiyatlar günceldir/doğrulanmalıdır.</span>
+  <button id="notice-x" aria-label="kapat">×</button>
+</div>
+
+<main class="layout">
+  <section class="catalog" id="catalog"><!-- categories injected --></section>
+
+  <aside class="summary" id="summary">
+    <div class="grand">
+      <div class="g-label">Toplam Tahmini Maliyet</div>
+      <div class="g-primary" id="g-primary">0 ₺</div>
+      <div class="g-secondary" id="g-secondary">$0</div>
+      <div class="g-count" id="g-count">0 kalem seçildi</div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="sel-wrap">
+      <div class="sel-head">Seçilen Kalemler</div>
+      <div class="sel-list" id="sel-list"><p class="empty">Henüz kalem seçilmedi. Soldan miktar girin.</p></div>
+    </div>
+    <div class="actions">
+      <button id="btn-print" class="btn ghost">Yazdır / PDF</button>
+      <button id="btn-reset" class="btn danger">Sıfırla</button>
+    </div>
+    <p class="legal">Fiyatlar montaj + %25 yüklenici kâr/genel gider dâhil yaklaşık değerlerdir. Resmi olmayan kalemler tahminidir ve teklif yerine geçmez.</p>
+  </aside>
+</main>
+
+<div class="print-head" aria-hidden="true">
+  <img class="print-logo" src="logo.jpeg" alt="geekbear studio">
+  <h2>Ev Yapım Maliyet Tahmini</h2>
+  <p id="print-date"></p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
